@@ -12,8 +12,9 @@
 - [6. Vantagens do Cloud Computing](#6-vantagens-do-cloud-computing)
 - [7. Desvantagens do Cloud Computing](#7-desvantagens-do-cloud-computing)
 - [8. Análise Comparativa](#8-análise-comparativa)
-- [9. Melhores Práticas](#9-melhores-práticas)
-- [10. Conclusão](#10-conclusão)
+- [9. Análise Financeira e Modelos de Custo](#9-análise-financeira-e-modelos-de-custo)
+- [10. Melhores Práticas](#10-melhores-práticas)
+- [11. Conclusão](#11-conclusão)
 
 ---
 
@@ -369,7 +370,7 @@ Conformidade  ███░░░░░░░    ██████████  
 
 ## 9. Melhores Práticas
 
-### 9.1 Planejamento
+### 10.1 Planejamento
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -394,7 +395,7 @@ Conformidade  ███░░░░░░░    ██████████  
 └─────────────────────────────────────────────────┘
 ```
 
-### 9.2 Segurança
+### 10.2 Segurança
 
 - ✅ Ativar MFA (Multi-Factor Authentication)
 - ✅ Criptografia em repouso e em trânsito
@@ -404,7 +405,7 @@ Conformidade  ███░░░░░░░    ██████████  
 - ✅ Isolamento de redes (VPC, security groups)
 - ✅ Monitoramento 24/7
 
-### 9.3 Gestão de Custos
+### 10.3 Gestão de Custos
 
 ```
 Otimização de Custos
@@ -417,7 +418,7 @@ Otimização de Custos
 6. Rightsizing                 Usar instâncias adequadas
 ```
 
-### 9.4 Performance e Confiabilidade
+### 10.4 Performance e Confiabilidade
 
 ```
 Pilares de Excelência Operacional
@@ -441,7 +442,7 @@ Pilares de Excelência Operacional
 
 ---
 
-## 10. Conclusão
+## 11. Conclusão
 
 ### 🎯 Resumo Final
 
@@ -467,16 +468,6 @@ O **Cloud Computing** é fundamental para a transformação digital moderna. Org
 - [Google Cloud Platform](https://cloud.google.com)
 - [ISO/IEC 27001 - Segurança de Informação](https://www.iso.org)
 - [NIST Cloud Computing Security](https://csrc.nist.gov)
-
----
-
-## 📞 Contato e Suporte
-
-Para dúvidas sobre implementação de estratégias de Cloud Computing:
-
-- 📧 Email: suporte@empresa.com
-- 🔗 Website: www.empresa.com
-- 💬 Chat: Suporte 24/7 disponível
 
 ---
 
