@@ -228,7 +228,135 @@ Responsabilidades:
 └────────────────────────────────────────────────────────────┘
 ```
 
-### 5.2 Segurança em Nuvem
+### 5.2 Arquitetura On-Premises
+
+**Infraestrutura mantida localmente na empresa, com responsabilidade total interna**
+
+#### **Arquitetura Física Completa**
+
+```
+┌────────────────────────────────────────────────────────────┐
+│                SALA DO SERVIDOR (DATA CENTER)              │
+│                                                            │
+│  ┌──────────────────────────────────────────────────────┐ │
+│  │        Controle de Acesso Físico                     │ │
+│  │  • Biometria  • Cartão  • Câmeras  • Portaria       │ │
+│  └──────────────────────────────────────────────────────┘ │
+│                                                            │
+│  ┌──────────────────────────────────────────────────────┐ │
+│  │   Sistema de Climatização e Energia                  │ │
+│  │  • Ar-condicionado industrial                         │ │
+│  │  • Gerador de emergência                             │ │
+│  │  • Nobreak/UPS                                       │ │
+│  │  • Sistema de detecção de incêndio                   │ │
+│  └──────────────────────────────────────────────────────┘ │
+│                                                            │
+│  ┌──────────────────────────────────────────────────────┐ │
+│  │          INFRAESTRUTURA COMPUTACIONAL                │ │
+│  │                                                      │ │
+│  │  ┌────────────────┐  ┌────────────────┐            │ │
+│  │  │  Servidores    │  │  Servidores    │            │ │
+│  │  │  de Aplicação  │  │  de Banco de   │            │ │
+│  │  │  • Web Server  │  │  Dados         │            │ │
+│  │  │  • App Server  │  │  • SQL Server  │            │ │
+│  │  │  • Cache       │  │  • Oracle      │            │ │
+│  │  └────────────────┘  └────────────────┘            │ │
+│  │                                                      │ │
+│  │  ┌────────────────┐  ┌────────────────┐            │ │
+│  │  │  Storage SAN   │  │  Backup/Tape   │            │ │
+│  │  │  (RAID)        │  │  Library       │            │ │
+│  │  │  Armazenamento │  │  Armazenamento │            │ │
+│  │  │  em Rede       │  │  Externo       │            │ │
+│  │  └────────────────┘  └────────────────┘            │ │
+│  │                                                      │ │
+│  └──────────────────────────────────────────────────────┘ │
+│                                                            │
+│  ┌──────────────────────────────────────────────────────┐ │
+│  │          INFRAESTRUTURA DE REDE                      │ │
+│  │                                                      │ │
+│  │  ┌─────────────┐  ┌─────────────┐  ┌────────────┐  │ │
+│  │  │  Router     │  │  Switches   │  │ Firewall   │  │ │
+│  │  │  Principal  │  │  Gerenciados│  │ de Borda   │  │ │
+│  │  └─────────────┘  └─────────────┘  └────────────┘  │ │
+│  │                                                      │ │
+│  │  ┌──────────────────────────────────────────────┐   │ │
+│  │  │  Conectividade:                              │   │ │
+│  │  │  • Fibra Óptica (Interna)                    │   │ │
+│  │  │  • Múltiplos links WAN (redundância)         │   │ │
+│  │  │  • MPLS para filiais                         │   │ │
+│  │  └──────────────────────────────────────────────┘   │ │
+│  │                                                      │ │
+│  └──────────────────────────────────────────────────────┘ │
+│                                                            │
+│  ┌──────────────────────────────────────────────────────┐ │
+│  │          SEGURANÇA E MONITORAMENTO                   │ │
+│  │  • IDS/IPS  • Antivírus  • Logs centralizados      │ │
+│  │  • Monitoramento 24/7  • NOC (Network Ops Center)  │ │
+│  └──────────────────────────────────────────────────────┘ │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+            ↓                ↓                ↓
+    ┌────────────┐  ┌──────────────┐  ┌──────────────┐
+    │  Usuários  │  │  Filiais     │  │  Internet    │
+    │  Locais    │  │  Remotas     │  │  VPN/Dial   │
+    └────────────┘  └──────────────┘  └──────────────┘
+```
+
+#### **Componentes Principais de On-Premises**
+
+| Componente | Função | Exemplos |
+|-----------|--------|----------|
+| **Servidores** | Processamento e hospedagem | IBM, HP, Dell, Lenovo |
+| **Storage** | Armazenamento de dados | SAN, NAS, RAID arrays |
+| **Banco de Dados** | Persistência de dados | SQL Server, Oracle, PostgreSQL |
+| **Rede** | Conectividade | Routers, Switches, Firewalls |
+| **Backup** | Proteção de dados | Tape, Discos externos |
+| **Virtualização** | Otimização de recursos | VMware, Hyper-V |
+| **Monitoramento** | Gerenciamento | Nagios, Zabbix, Splunk |
+
+#### **Fluxo de Dados On-Premises**
+
+```
+Usuário Final
+    ↓
+┌──────────────────────────┐
+│  Cliente/Browser/App     │
+└────────────┬─────────────┘
+             ↓
+┌──────────────────────────┐
+│  Firewall de Acesso      │ ← Filtragem inicial
+└────────────┬─────────────┘
+             ↓
+┌──────────────────────────┐
+│  Balanceador de Carga    │ ← Distribuição de tráfego
+└────────────┬─────────────┘
+             ↓
+┌────────────────────────────────┐
+│  Pool de Servidores Aplicação  │ ← Processamento
+│  • Web Server 1, 2, 3...       │
+└────────────┬────────────────────┘
+             ↓
+┌──────────────────────────┐
+│  Camada de Cache         │ ← Redis/Memcached
+└────────────┬─────────────┘
+             ↓
+┌──────────────────────────┐
+│  Cluster de BD Primário  │ ← Escrita/Leitura
+│  (Master-Slave)          │
+└────────────┬─────────────┘
+             ↓
+┌──────────────────────────┐
+│  Storage SAN/NAS         │ ← Persistência
+└────────────┬─────────────┘
+             ↓
+┌──────────────────────────┐
+│  Sistema de Backup       │ ← Proteção (Diária/Horária)
+└──────────────────────────┘
+```
+
+---
+
+### 5.3 Segurança em Nuvem
 
 ```
         Camadas de Segurança
