@@ -1,6 +1,33 @@
 # Estratégia de Cloud Computing
 
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+![Status](https://img.shields.io/badge/Status-Completo-brightgreen)
+![Version](https://img.shields.io/badge/Version-1.0-blue)
+
 > **Resumo Executivo**: Um guia completo sobre estratégias de computação em nuvem, modelos de implementação, tipos de serviços e as melhores práticas para transformação digital.
+
+---
+
+## 📖 Sobre este Documento
+
+Este é um resumo executivo abrangente sobre **Cloud Computing** desenvolvido como material didático do **Bootcamp Bradesco** pela plataforma **DIO** (Digital Innovation One).
+
+### 🎯 Público-Alvo
+
+- Profissionais de TI em transição para computação em nuvem
+- Arquitetos de sistemas
+- Gerentes de projetos de migração
+- Desenvolvedores interessados em tecnologias cloud
+- Estudantes de tecnologia e administração
+
+### 📋 Pré-Requisitos
+
+- Conhecimento básico de infraestrutura de TI
+- Familiaridade com redes e segurança
+- Compreensão de conceitos de servidor e dados
+- Leitura recomendada: ISO/IEC 27001 (básico)
+
+---
 
 ## 📋 Índice
 
@@ -496,7 +523,113 @@ Conformidade  ███░░░░░░░    ██████████  
 
 ---
 
-## 9. Melhores Práticas
+## 9. Análise Financeira e Modelos de Custo
+
+### 9.1 Modelos de Precificação
+
+#### **Pay-As-You-Go (sob demanda)**
+```
+Uso Real (Horas/GB)  →  Valor Cobrado
+Sem compromisso
+Ideal para: Testes, desenvolvimento, picos irregulares
+Preço: $ por hora/mês
+```
+
+#### **Reserved Instances (Reserva)**
+```
+Compromisso de 1 ou 3 anos  →  Desconto 30-70%
+Pagamento antecipado ou parcial
+Ideal para: Cargas estáveis, produção
+Economia: Até 70% vs on-demand
+```
+
+#### **Spot Instances (Instâncias Pontuais)**
+```
+Usar recursos ociosos  →  Desconto até 90%
+Pode ser interrompido
+Ideal para: Batch processing, testes, análise de dados
+Economia: Até 90% vs on-demand
+```
+
+### 9.2 Comparação de Custos: Local vs Cloud
+
+```
+CENÁRIO 1: Aplicação Web com 100GB/mês
+
+LOCAL (On-Premises):
+├─ Servidor: R$ 15.000 (1x)
+├─ Armazenamento: R$ 5.000 (1x)
+├─ Manutenção/ano: R$ 8.000
+├─ Pessoal: R$ 25.000/mês
+├─ Energia: R$ 2.000/mês
+└─ TOTAL/ANO: R$ 468.000
+
+CLOUD (AWS/Azure):
+├─ Compute: R$ 3.000/mês
+├─ Storage: R$ 500/mês
+├─ Transferência: R$ 200/mês
+├─ Backup: R$ 300/mês
+└─ TOTAL/ANO: R$ 57.600
+
+ECONOMIA: 87.7% (R$ 410.400/ano)
+ROI: ~1,2 meses
+```
+
+### 9.3 Principais Componentes de Custo
+
+| Componente | Fator | Custo Típico/mês |
+|-----------|--------|-------------------|
+| **Compute** | vCPU, RAM, horas | R$ 500 - R$ 10.000 |
+| **Storage** | GB/mês | R$ 50 - R$ 1.000 |
+| **Transferência** | Saída de dados | R$ 100 - R$ 5.000 |
+| **Banco de Dados** | Tipo, performance | R$ 200 - R$ 8.000 |
+| **Redes** | VPC, firewall, VPN | R$ 50 - R$ 2.000 |
+| **Backup/DR** | Retenção, redundância | R$ 100 - R$ 3.000 |
+| **Suporte** | Nível de SLA | R$ 100 - R$ 50.000 |
+
+### 9.4 Otimização de Custos (FinOps)
+
+```
+Processo de FinOps:
+
+┌──────────────┐
+│  INFORMAR    │  Visibilidade de custos
+│  (Inform)    │  • Alertas de orçamento
+└────────┬─────┘  • Relatórios detalhados
+         ↓
+┌──────────────┐
+│  OTIMIZAR    │  Reduzir desperdícios
+│  (Optimize)  │  • Rightsizing
+└────────┬─────┘  • Agendamentos
+         ↓        • Compartilhamento
+┌──────────────┐
+│  OPERAR      │  Mantém-se atualizados
+│  (Operate)   │  • Documentação
+└──────────────┘  • Revisão trimestral
+```
+
+### 9.5 TCO (Total Cost of Ownership) - 3 Anos
+
+```
+Custo Total (R$)
+
+300k ┤
+     │                 ╱
+250k ┤            ╱
+     │       ╱╱╱
+200k ┤  ╱╱╱
+     │╱╱
+150k ┤    Local (crescimento)
+     │
+100k ┤━━━━━━━━━━━━  Cloud (linear)
+     │
+ 50k ┤
+     │
+   0 ┤───────────────────────
+     0    12    24    36 (meses)
+```
+
+---
 
 ### 10.1 Planejamento
 
@@ -603,3 +736,70 @@ O **Cloud Computing** é fundamental para a transformação digital moderna. Org
 **Versão**: 1.0  
 **Autor**: Bootcamp Bradesco - DIO  
 **Licença**: Creative Commons BY-NC-SA 4.0
+
+---
+
+## 🤝 Como Contribuir
+
+Sugestões e correções são bem-vindas! Se você gostaria de melhorar este documento:
+
+1. **Fork** o repositório
+2. **Crie uma branch** para sua contribuição (`git checkout -b feature/melhorias`)
+3. **Faça suas alterações** mantendo a formatação e estrutura
+4. **Commit** suas mudanças (`git commit -am 'Adiciona/Corrige [descrição]'`)
+5. **Push** para a branch (`git push origin feature/melhorias`)
+6. **Abra um Pull Request** com uma descrição clara
+
+### 📝 Diretrizes de Contribuição
+
+- Mantenha o tom profissional e educacional
+- Use exemplos práticos quando possível
+- Atualize o índice se adicionar novas seções
+- Verifique erros ortográficos e de digitação
+- Adicione referências quando apropriado
+
+---
+
+## 📞 Suporte e Dúvidas
+
+Dúvidas sobre o conteúdo? Você pode:
+
+- Abrir uma **issue** no repositório
+- Consultar a documentação oficial dos provedores
+- Participar dos fóruns da comunidade DIO
+
+---
+
+## 📜 Licença
+
+Este trabalho está licenciado sob a **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License**.
+
+Você é livre para:
+- ✅ Compartilhar e adaptar o material
+- ✅ Usar para fins educacionais
+
+Com as condições:
+- ⚠️ Não usar para fins comerciais
+- ⚠️ Dar crédito apropriado
+- ⚠️ Usar a mesma licença em trabalhos derivados
+
+Para mais detalhes, veja: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+---
+
+## 🎓 Créditos
+
+- **Plataforma**: DIO (Digital Innovation One)
+- **Bootcamp**: Bradesco
+- **Trilha**: Java Developer
+- **Tema**: Transformação Digital e Cloud Computing
+
+---
+
+<div align="center">
+
+**Desenvolvido com ❤️ durante o Bootcamp Bradesco**
+
+[⬆ Voltar ao topo](#estratégia-de-cloud-computing)
+
+</div>
