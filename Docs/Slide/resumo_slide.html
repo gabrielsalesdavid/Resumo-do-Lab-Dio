@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Computing - Resumo Slide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .slide-container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .slide {
+            display: none;
+            padding: 60px 80px;
+            min-height: 600px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Tema de cores */
+        .bg-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .bg-secondary { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .bg-success { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+        .bg-warning { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; }
+        .bg-info { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); color: white; }
+        
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+        
+        p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.5em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+        }
+        
+        .card h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+        
+        .card p {
+            font-size: 1em;
+            color: #333;
+        }
+        
+        .model-box {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .model-box h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .benefit-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .benefit-list li {
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+            border-left: 4px solid white;
+            font-size: 1.1em;
+        }
+        
+        .benefit-list li:before {
+            content: "✓ ";
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 0.95em;
+        }
+        
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .stat-box {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 15px;
+            display: inline-block;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1em;
+        }
+        
+        /* Navegação */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #f5f5f5;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #764ba2;
+        }
+        
+        .slide-counter {
+            font-size: 1.1em;
+            color: #666;
+            font-weight: bold;
+        }
+        
+        .model-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: bold;
+        }
+        
+        .highlight {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid white;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Título -->
+        <div class="slide active bg-primary">
+            <h1>☁️ Cloud Computing</h1>
+            <p class="subtitle">Estratégia de Computação em Nuvem</p>
+            <p style="margin-top: 60px; font-size: 1.3em;">Bootcamp Bradesco - DIO</p>
+            <p style="margin-top: 40px; font-size: 1.1em; opacity: 0.9;">Transformação Digital e Inovação Tecnológica</p>
+            <p style="margin-top: 80px; font-size: 1em; opacity: 0.8;">Maio de 2026 | Versão 1.0</p>
+        </div>
+        
+        <!-- Slide 2: O que é Cloud? -->
+        <div class="slide bg-secondary">
+            <h2>O que é Cloud Computing?</h2>
+            <p class="subtitle">Computação sob Demanda</p>
+            
+            <div class="highlight">
+                <p style="font-size: 1.3em; margin: 0;">
+                    Fornecimento de recursos computacionais (servidores, armazenamento, banco de dados, software) 
+                    através da internet, com pagamento conforme uso.
+                </p>
+            </div>
+            
+            <h3 style="color: white; margin-top: 40px;">Características Principais:</h3>
+            <ul class="benefit-list">
+                <li>Recursos disponíveis 24/7 sob demanda</li>
+                <li>Escalabilidade automática conforme necessidade</li>
+                <li>Acesso de qualquer lugar com internet</li>
+                <li>Modelo Pay-As-You-Go (pague o que usa)</li>
+                <li>Redundância e backup automáticos</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 3: Modelos de Serviço -->
+        <div class="slide bg-success">
+            <h2>Modelos de Serviço</h2>
+            
+            <div class="content-grid" style="grid-template-columns: 1fr;">
+                <div class="model-box">
+                    <h4>IaaS - Infrastructure as a Service</h4>
+                    <p>Infraestrutura virtualizada sob demanda. Cliente gerencia aplicação, SO e dados.</p>
+                    <p><strong>Exemplos:</strong> AWS EC2, Azure VMs, Google Compute Engine</p>
+                    <p><strong>Melhor para:</strong> Desenvolvimento, testes, aplicações web dinâmicas</p>
+                </div>
+                
+                <div class="model-box">
+                    <h4>PaaS - Platform as a Service</h4>
+                    <p>Plataforma completa para desenvolvimento. Provedor gerencia infraestrutura e SO.</p>
+                    <p><strong>Exemplos:</strong> Heroku, Google App Engine, AWS Lambda</p>
+                    <p><strong>Melhor para:</strong> Desenvolvimento rápido, APIs, microsserviços</p>
+                </div>
+                
+                <div class="model-box">
+                    <h4>SaaS - Software as a Service</h4>
+                    <p>Aplicação pronta para usar via navegador. Provedor gerencia tudo.</p>
+                    <p><strong>Exemplos:</strong> Microsoft 365, Salesforce, Slack, Google Workspace</p>
+                    <p><strong>Melhor para:</strong> Colaboração, produtividade, CRM</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Modelos de Implementação -->
+        <div class="slide bg-info">
+            <h2>Modelos de Implementação</h2>
+            
+            <div class="content-grid">
+                <div class="card" style="border-left-color: #FF6B6B;">
+                    <h4>☁️ Nuvem Pública</h4>
+                    <p>Infraestrutura compartilhada por múltiplos clientes.</p>
+                    <p><strong>✓</strong> Menor custo</p>
+                    <p><strong>✓</strong> Máxima escalabilidade</p>
+                    <p><strong>✗</strong> Menos controle</p>
+                </div>
+                
+                <div class="card" style="border-left-color: #4ECDC4;">
+                    <h4>🔒 Nuvem Privada</h4>
+                    <p>Infraestrutura dedicada a uma organização.</p>
+                    <p><strong>✓</strong> Controle total</p>
+                    <p><strong>✓</strong> Máxima segurança</p>
+                    <p><strong>✗</strong> Custo mais alto</p>
+                </div>
+                
+                <div class="card" style="border-left-color: #FFE66D;">
+                    <h4>🔄 Nuvem Híbrida</h4>
+                    <p>Integração on-premises + nuvem pública.</p>
+                    <p><strong>✓</strong> Flexibilidade máxima</p>
+                    <p><strong>✓</strong> Escalabilidade sob demanda</p>
+                    <p><strong>✗</strong> Complexidade aumentada</p>
+                </div>
+                
+                <div class="card" style="border-left-color: #95E1D3;">
+                    <h4>👥 Nuvem Comunitária</h4>
+                    <p>Compartilhada por organizações similares.</p>
+                    <p><strong>✓</strong> Conformidade regulatória</p>
+                    <p><strong>✓</strong> Eficiência de custos</p>
+                    <p><strong>✗</strong> Caso de uso específico</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Vantagens -->
+        <div class="slide bg-primary">
+            <h2>Benefícios Estratégicos</h2>
+            
+            <div class="content-grid">
+                <div>
+                    <h3 style="color: white;">💰 Financeira</h3>
+                    <ul class="benefit-list">
+                        <li>Redução 70-90% em CAPEX</li>
+                        <li>Redução 30-50% em OPEX</li>
+                        <li>ROI em 6-12 meses</li>
+                        <li>Sem investimento inicial</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 style="color: white;">⚡ Operacional</h3>
+                    <ul class="benefit-list">
+                        <li>Escalabilidade automática</li>
+                        <li>Manutenção reduzida</li>
+                        <li>SLA 99.99% uptime</li>
+                        <li>Deploy em minutos</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 style="color: white;">🔒 Segurança</h3>
+                    <ul class="benefit-list">
+                        <li>Especialistas gerenciando</li>
+                        <li>Backup automático</li>
+                        <li>Conformidade garantida</li>
+                        <li>Múltiplas camadas proteção</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 style="color: white;">🚀 Inovação</h3>
+                    <ul class="benefit-list">
+                        <li>Acesso a novas tecnologias</li>
+                        <li>Desenvolvimento rápido</li>
+                        <li>Time-to-market reduzido</li>
+                        <li>Flexibilidade máxima</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Desafios -->
+        <div class="slide bg-warning">
+            <h2>Desafios e Riscos</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th style="background: rgba(0,0,0,0.2);">Desafio</th>
+                        <th style="background: rgba(0,0,0,0.2);">Descrição</th>
+                        <th style="background: rgba(0,0,0,0.2);">Mitigação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Segurança</strong></td>
+                        <td>Dados em terceiros</td>
+                        <td>Criptografia, conformidade</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conectividade</strong></td>
+                        <td>Falha de internet</td>
+                        <td>Conexões redundantes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conformidade</strong></td>
+                        <td>Requisitos regulatórios</td>
+                        <td>Provedor certificado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lock-in</strong></td>
+                        <td>Difícil trocar provedor</td>
+                        <td>Arquitetura agnóstica</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Custo</strong></td>
+                        <td>Pode escalar sem controle</td>
+                        <td>FinOps, monitoramento</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Slide 7: Análise Comparativa -->
+        <div class="slide" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2>Comparativo: IaaS vs PaaS vs SaaS</h2>
+            
+            <table class="comparison-table" style="margin-top: 40px;">
+                <thead>
+                    <tr style="background: rgba(255,255,255,0.2);">
+                        <th style="border-color: white; color: white;">Critério</th>
+                        <th style="border-color: white; color: white;">IaaS</th>
+                        <th style="border-color: white; color: white;">PaaS</th>
+                        <th style="border-color: white; color: white;">SaaS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom-color: rgba(255,255,255,0.2);">
+                        <td style="color: white;"><strong>Controle</strong></td>
+                        <td style="color: white;">Alto</td>
+                        <td style="color: white;">Médio</td>
+                        <td style="color: white;">Baixo</td>
+                    </tr>
+                    <tr style="background: rgba(255,255,255,0.1); border-bottom-color: rgba(255,255,255,0.2);">
+                        <td style="color: white;"><strong>Flexibilidade</strong></td>
+                        <td style="color: white;">Alta</td>
+                        <td style="color: white;">Média</td>
+                        <td style="color: white;">Baixa</td>
+                    </tr>
+                    <tr style="border-bottom-color: rgba(255,255,255,0.2);">
+                        <td style="color: white;"><strong>Facilidade Uso</strong></td>
+                        <td style="color: white;">Baixa</td>
+                        <td style="color: white;">Média</td>
+                        <td style="color: white;">Alta</td>
+                    </tr>
+                    <tr style="background: rgba(255,255,255,0.1); border-bottom-color: rgba(255,255,255,0.2);">
+                        <td style="color: white;"><strong>Custo</strong></td>
+                        <td style="color: white;">Médio</td>
+                        <td style="color: white;">Médio</td>
+                        <td style="color: white;">Baixo</td>
+                    </tr>
+                    <tr style="border-bottom-color: rgba(255,255,255,0.2);">
+                        <td style="color: white;"><strong>Ideal Para</strong></td>
+                        <td style="color: white;">Dev/Ops</td>
+                        <td style="color: white;">Startups</td>
+                        <td style="color: white;">Empresas</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Slide 8: Análise Financeira -->
+        <div class="slide bg-secondary">
+            <h2>Análise Financeira</h2>
+            <p class="subtitle">Total Cost of Ownership (TCO) - 5 Anos</p>
+            
+            <div class="content-grid" style="grid-template-columns: 1fr 1fr; margin-top: 40px;">
+                <div style="background: white; padding: 30px; border-radius: 10px;">
+                    <h4 style="text-align: center; color: #667eea; margin-bottom: 20px;">📍 Local (On-Premises)</h4>
+                    <div style="font-size: 1.5em; color: #333; line-height: 2;">
+                        <div>Servidores: <span style="color: #f5576c; font-weight: bold;">R$ 80K</span></div>
+                        <div>Manutenção: <span style="color: #f5576c; font-weight: bold;">R$ 75K</span></div>
+                        <div>Pessoal TI: <span style="color: #f5576c; font-weight: bold;">R$ 600K</span></div>
+                        <div>Outros: <span style="color: #f5576c; font-weight: bold;">R$ 100K</span></div>
+                        <hr style="border: 1px solid #ddd; margin: 15px 0;">
+                        <div style="text-align: center;"><strong>TOTAL: R$ 945K</strong></div>
+                    </div>
+                </div>
+                
+                <div style="background: white; padding: 30px; border-radius: 10px;">
+                    <h4 style="text-align: center; color: #667eea; margin-bottom: 20px;">☁️ Cloud (SaaS)</h4>
+                    <div style="font-size: 1.5em; color: #333; line-height: 2;">
+                        <div>Licenses: <span style="color: #00f2fe; font-weight: bold;">R$ 300K</span></div>
+                        <div>Integração: <span style="color: #00f2fe; font-weight: bold;">R$ 50K</span></div>
+                        <div>Suporte: <span style="color: #00f2fe; font-weight: bold;">R$ 50K</span></div>
+                        <div>Armazenamento: <span style="color: #00f2fe; font-weight: bold;">R$ 30K</span></div>
+                        <hr style="border: 1px solid #ddd; margin: 15px 0;">
+                        <div style="text-align: center;"><strong>TOTAL: R$ 430K</strong></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; margin-top: 30px; text-align: center;">
+                <p style="font-size: 1.8em; font-weight: bold;">💡 ECONOMIA: 54% em 5 anos!</p>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Provedores Principais -->
+        <div class="slide bg-info">
+            <h2>Provedores Cloud Principais</h2>
+            
+            <div class="content-grid">
+                <div class="card" style="border-left-color: #FF9900;">
+                    <h4>AWS (Amazon)</h4>
+                    <p>Market Share: <strong>32%</strong></p>
+                    <p>190+ serviços</p>
+                    <p>Maior portfólio</p>
+                    <p>Líder global</p>
+                </div>
+                
+                <div class="card" style="border-left-color: #0078D4;">
+                    <h4>Microsoft Azure</h4>
+                    <p>Market Share: <strong>23%</strong></p>
+                    <p>200+ serviços</p>
+                    <p>Integração Microsoft</p>
+                    <p>Forte em Enterprise</p>
+                </div>
+                
+                <div class="card" style="border-left-color: #DB4437;">
+                    <h4>Google Cloud</h4>
+                    <p>Market Share: <strong>11%</strong></p>
+                    <p>100+ serviços</p>
+                    <p>Força em IA/ML</p>
+                    <p>Preços competitivos</p>
+                </div>
+                
+                <div class="card" style="border-left-color: #0F62FE;">
+                    <h4>IBM Cloud</h4>
+                    <p>Market Share: <strong>6%</strong></p>
+                    <p>80+ serviços</p>
+                    <p>Nuvem híbrida</p>
+                    <p>Legacy enterprise</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 10: Boas Práticas -->
+        <div class="slide bg-primary">
+            <h2>Boas Práticas</h2>
+            
+            <div class="content-grid" style="grid-template-columns: 1fr;">
+                <div class="model-box" style="border-left-color: #FF6B6B; background: rgba(255,255,255,0.95);">
+                    <h4>🔒 Segurança</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✓ MFA para todos os usuários</li>
+                        <li>✓ Criptografia em repouso e trânsito</li>
+                        <li>✓ Conformidade com LGPD/GDPR</li>
+                        <li>✓ Backup automático e testado</li>
+                        <li>✓ Monitoramento 24/7</li>
+                    </ul>
+                </div>
+                
+                <div class="model-box" style="border-left-color: #4ECDC4; background: rgba(255,255,255,0.95);">
+                    <h4>💰 Gerenciamento de Custos (FinOps)</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✓ Reserved Instances para carga estável</li>
+                        <li>✓ Spot Instances para burst</li>
+                        <li>✓ Rightsizing automático</li>
+                        <li>✓ Alertas de orçamento</li>
+                        <li>✓ Revisão trimestral</li>
+                    </ul>
+                </div>
+                
+                <div class="model-box" style="border-left-color: #FFE66D; background: rgba(255,255,255,0.95);">
+                    <h4>⚡ Performance e Confiabilidade</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✓ SLA mínimo 99.9%</li>
+                        <li>✓ Multi-AZ para redundância</li>
+                        <li>✓ Load balancing automático</li>
+                        <li>✓ Auto-scaling baseado em demanda</li>
+                        <li>✓ CDN para conteúdo estático</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 11: Estratégia de Migração (6Rs) -->
+        <div class="slide bg-secondary">
+            <h2>Estratégia de Migração - 6Rs</h2>
+            
+            <div class="content-grid" style="grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea;">1️⃣ REHOST (Lift & Shift)</h4>
+                    <p>Mover como está, sem modificar</p>
+                    <p><strong>Tempo:</strong> Semanas</p>
+                    <p><strong>Custo:</strong> Baixo</p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea;">2️⃣ REPLATFORM (Tinker & Shift)</h4>
+                    <p>Pequenas otimizações na nuvem</p>
+                    <p><strong>Tempo:</strong> Semanas-Meses</p>
+                    <p><strong>Custo:</strong> Médio</p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea;">3️⃣ REFACTOR (Re-Architect)</h4>
+                    <p>Redesenho significativo</p>
+                    <p><strong>Tempo:</strong> Meses</p>
+                    <p><strong>Custo:</strong> Alto</p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea;">4️⃣ REPURCHASE (Replace)</h4>
+                    <p>Trocar por SaaS</p>
+                    <p><strong>Tempo:</strong> Semanas</p>
+                    <p><strong>Custo:</strong> Variável</p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea;">5️⃣ RETIRE (Desativar)</h4>
+                    <p>Desligar aplicações obsoletas</p>
+                    <p><strong>Tempo:</strong> Dias</p>
+                    <p><strong>Custo:</strong> Negativo (economia!)</p>
+                </div>
+                
+                <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="color: #667eea;">6️⃣ RETAIN (Manter)</h4>
+                    <p>Ficar on-premises por enquanto</p>
+                    <p><strong>Tempo:</strong> -</p>
+                    <p><strong>Custo:</strong> Igual</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 12: Roadmap de Implementação -->
+        <div class="slide bg-success">
+            <h2>Roadmap de Implementação</h2>
+            
+            <div style="margin-top: 40px;">
+                <div style="background: white; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 5px solid #667eea;">
+                    <h4 style="color: #667eea;">📋 FASE 1: Avaliação (1-4 semanas)</h4>
+                    <p>Inventário de sistemas, readiness, early wins, análise custo-benefício</p>
+                </div>
+                
+                <div style="background: white; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 5px solid #667eea;">
+                    <h4 style="color: #667eea;">📐 FASE 2: Planejamento (5-12 semanas)</h4>
+                    <p>Seleção de modelo, provedor, estratégia migração, segurança, governance</p>
+                </div>
+                
+                <div style="background: white; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 5px solid #667eea;">
+                    <h4 style="color: #667eea;">🧪 FASE 3: Piloto (13-24 semanas)</h4>
+                    <p>App não-crítica, prova de conceito, aprendizados, ajustes, métricas</p>
+                </div>
+                
+                <div style="background: white; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 5px solid #667eea;">
+                    <h4 style="color: #667eea;">🚀 FASE 4: Expansão (25-52 semanas)</h4>
+                    <p>Apps críticas, integração, otimização custos, treinamento equipe</p>
+                </div>
+                
+                <div style="background: white; padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 5px solid #667eea;">
+                    <h4 style="color: #667eea;">⭐ FASE 5: Transformação (Ano 2+)</h4>
+                    <p>Cloud-native refactoring, serviços avançados (AI/ML), excelência operacional</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 13: Métricas de Sucesso -->
+        <div class="slide bg-warning">
+            <h2>Métricas de Sucesso</h2>
+            
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 50px;">
+                <div class="stat-box">
+                    <div class="stat-number">70-90%</div>
+                    <div class="stat-label">Redução CAPEX</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">30-50%</div>
+                    <div class="stat-label">Redução OPEX</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">6-12 meses</div>
+                    <div class="stat-label">ROI Médio</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Uptime Garantido</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">3-5x</div>
+                    <div class="stat-label">Mais Inovações/mês</div>
+                </div>
+                
+                <div class="stat-box">
+                    <div class="stat-number">60-80%</div>
+                    <div class="stat-label">Redução Time-to-Market</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 14: Conclusão -->
+        <div class="slide bg-info">
+            <h2>Conclusão</h2>
+            <p class="subtitle">O Futuro da Computação está na Nuvem</p>
+            
+            <div style="margin-top: 50px;">
+                <h3 style="color: white; font-size: 1.8em;">Cloud Computing Oferece:</h3>
+                <ul class="benefit-list">
+                    <li>✓ Transformação Digital Efetiva</li>
+                    <li>✓ Agilidade e Escalabilidade</li>
+                    <li>✓ Otimização de Custos Significativa</li>
+                    <li>✓ Inovação Contínua e Rápida</li>
+                    <li>✓ Segurança e Conformidade Garantidas</li>
+                    <li>✓ Infraestrutura Futura-Prova</li>
+                </ul>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.2); padding: 30px; border-radius: 10px; margin-top: 50px; text-align: center;">
+                <p style="font-size: 1.6em; font-weight: bold;">🎯 Próximo Passo: Escolha sua estratégia cloud!</p>
+            </div>
+        </div>
+        
+        <!-- Navegação -->
+        <div class="nav-buttons">
+            <button onclick="previousSlide()">← Anterior</button>
+            <span class="slide-counter"><span id="current">1</span> / <span id="total">14</span></span>
+            <button onclick="nextSlide()">Próximo →</button>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 1;
+        const totalSlides = document.querySelectorAll('.slide').length;
+        document.getElementById('total').textContent = totalSlides;
+        
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('current').textContent = currentSlide;
+        }
+        
+        function nextSlide() {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+        
+        function previousSlide() {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+        
+        // Navegação por teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') previousSlide();
+        });
+        
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
